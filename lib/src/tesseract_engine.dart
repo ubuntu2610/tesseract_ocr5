@@ -1,5 +1,5 @@
 import 'dart:ffi';
-import 'dart:io' show Platform;
+import 'dart:io' show Directory, Platform;
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
@@ -85,7 +85,7 @@ class TesseractEngine {
         }
         rc = _bindings.TessBaseAPIInit1(
           _handle,
-          dataPathPtr ?? nullptr,
+          dataPathPtr,
           langPtr,
           mode.value,
           configArray,
@@ -99,7 +99,7 @@ class TesseractEngine {
         // Init3 - simplest initialization
         rc = _bindings.TessBaseAPIInit3(
           _handle,
-          dataPathPtr ?? nullptr,
+          dataPathPtr,
           langPtr,
         );
       }

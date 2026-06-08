@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:image/image.dart' as img;
-import 'package:path_provider/path_provider.dart';
 import 'package:tesseract_ocr/tesseract_ocr.dart';
 
 void main() {
@@ -186,8 +185,7 @@ class _OcrHomePageState extends State<OcrHomePage> {
   }
 
   Future<void> _performOcr() async {
-    final engine = _chineseOcr ?? _engine;
-    if (engine == null || !engine.isInitialized) {
+    if (_chineseOcr?.isInitialized != true && _engine?.isInitialized != true) {
       _showSnackBar('引擎未初始化 / Engine not initialized');
       return;
     }
@@ -301,7 +299,7 @@ class _OcrHomePageState extends State<OcrHomePage> {
                     const SizedBox(height: 4),
 
                     DropdownButtonFormField<String>(
-                      value: _selectedLanguage,
+                      initialValue: _selectedLanguage,
                       decoration: const InputDecoration(
                         labelText: '语言 / Language',
                         border: OutlineInputBorder(),
@@ -325,7 +323,7 @@ class _OcrHomePageState extends State<OcrHomePage> {
                     const SizedBox(height: 8),
 
                     DropdownButtonFormField<TessOcrEngineMode>(
-                      value: _selectedEngineMode,
+                      initialValue: _selectedEngineMode,
                       decoration: const InputDecoration(
                         labelText: '引擎模式 / Engine Mode',
                         border: OutlineInputBorder(),
@@ -351,7 +349,7 @@ class _OcrHomePageState extends State<OcrHomePage> {
                     if (_autoDownload) ...[
                       const SizedBox(height: 4),
                       DropdownButtonFormField<TessdataRepo>(
-                        value: _selectedRepo,
+                        initialValue: _selectedRepo,
                         decoration: const InputDecoration(
                           labelText: '模型精度 / Model Quality',
                           border: OutlineInputBorder(),
@@ -458,7 +456,7 @@ class _OcrHomePageState extends State<OcrHomePage> {
                     Text('页面分割模式 / Page Seg Mode', style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 8),
                     DropdownButtonFormField<TessPageSegMode>(
-                      value: _selectedPsm,
+                      initialValue: _selectedPsm,
                       decoration: const InputDecoration(
                         labelText: 'PSM',
                         border: OutlineInputBorder(),

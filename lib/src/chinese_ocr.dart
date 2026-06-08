@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'tesseract_engine.dart';
 import 'enums.dart';
 import 'tess_language.dart';
 import 'tessdata_manager.dart';
+import 'ocr_result.dart';
 
 /// High-level helper for Chinese OCR recognition.
 ///
@@ -100,7 +103,7 @@ class ChineseOcr {
     }
 
     // Auto-download Chinese traineddata if needed
-    if (autoDownload && resolvedPath != null) {
+    if (autoDownload) {
       for (final lang in _languageCodes) {
         if (!TessdataManager.isLanguageAvailable(lang, resolvedPath)) {
           downloadProgress?.call(0.0);
@@ -182,9 +185,7 @@ class ChineseOcr {
       throw StateError('ChineseOcr not initialized. Call init() first.');
     }
     return _engine!.ocrFromBytes(
-      imageBytes: imageBytes is! List<int>
-          ? List<int>.from(imageBytes)
-          : imageBytes,
+      imageBytes: Uint8List.fromList(imageBytes),
       width: width,
       height: height,
       bytesPerPixel: bytesPerPixel,
